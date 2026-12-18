@@ -170,8 +170,7 @@ body.edition .picture>svg{display:block;position:absolute;inset:0;width:100%;hei
 :root body.edition:is(.fitness,.pet,.home) aside{background:var(--side)}
 :root body.edition:is(.fitness,.pet,.home) aside button.on,:root body.edition:is(.fitness,.pet,.home) aside button.on:hover{background:#ffffff1a;color:#fff;font-weight:600}
 :root body.edition:is(.fitness,.pet,.home) aside button:not(.on):hover{background:#ffffff0d}
-:root body.edition:is(.fitness,.pet,.home) .logo{display:none}
-:root body.edition:is(.fitness,.pet,.home) .brand{font-size:17px;font-weight:650;letter-spacing:-.01em;gap:0}
+:root body.edition:is(.fitness,.pet,.home) .brand{font-size:17px;font-weight:650;letter-spacing:-.01em}
 :root body.edition:is(.fitness,.pet,.home) .wowPanel{background:#fff!important;border:1px solid var(--line)!important}
 :root body.edition:is(.fitness,.pet,.home) .wowPanel h2:before,:root body.edition:is(.fitness,.pet,.home) .wowTiles h2:before{content:none}
 :root body.edition:is(.fitness,.pet,.home) .wowPanel .bar small{color:var(--muted)}
@@ -791,7 +790,7 @@ c:[
 }[D.id];
 function wowPanel(side){const list=wowSets[side];return '<section class="panel wowPanel">'+bar('<h2>'+(side==='o'?'Loop noticed':'Just for you')+'</h2>','<small>'+(side==='o'?'From your bookings, chats and ads':'')+'</small>')+list.map((x,k)=>row(x[1],x[2],(s.wow||[]).includes(side+k)?pill('Done'):B(x[3],'wow:'+side+k,'secondary mini'),x[0])).join('')+'</section>'}
 function wowTiles(){return '<section class="wowTiles"><h2>Just for you</h2><div>'+wowSets.c.map((x,k)=>B('<b>'+x[1]+'</b><small>'+((s.wow||[]).includes('c'+k)?'Done ✓':x[3])+'</small>','wow:c'+k,'wowTile',x[0])).join('')+'</div></section>'}
-function passCard(){const next=mine().filter(active)[0];return '<section class="passCard">'+bar('<div class="brand">Verlyn Pass</div>','<small>Gold member</small>')+'<div class="passName"><small>Member</small><b>Adam Al Mansoori</b></div><div class="passStats"><div><small>Points</small><strong>'+s.points+'</strong></div><div><small>Next '+esc(D.unit.toLowerCase())+'</small><strong>'+(next?next.day:'None yet')+'</strong></div><div><small>Works at</small><strong>'+shops.length+' places</strong></div></div><div class="flex wrap">'+B('Show at counter','passcard','lime mini','Fingerprint')+B('Rewards','go:14','glass mini','Gift')+'</div></section>'}
+function passCard(){const next=mine().filter(active)[0];return '<section class="passCard">'+bar('<div class="brand"><i class="logo"></i>Verlyn Pass</div>','<small>Gold member</small>')+'<div class="passName"><small>Member</small><b>Adam Al Mansoori</b></div><div class="passStats"><div><small>Points</small><strong>'+s.points+'</strong></div><div><small>Next '+esc(D.unit.toLowerCase())+'</small><strong>'+(next?next.day:'None yet')+'</strong></div><div><small>Works at</small><strong>'+shops.length+' places</strong></div></div><div class="flex wrap">'+B('Show at counter','passcard','lime mini','Fingerprint')+B('Rewards','go:14','glass mini','Gift')+'</div></section>'}
 function wowOpen(k){const x=wowSets[k[0]][+k.slice(1)];pop(x[1],(k[0]==='c'?'<p><b>'+x[2]+'</b></p>':'')+'<p>'+x[4]+'</p>'+buttons(B(x[3],'wowok:'+k,'primary'),B('Not now','close')))}
 function wowDo(k){const x=wowSets[k[0]][+k.slice(1)];s.wow=(s.wow||[]).concat(k);record(x[5])}
 function enrich(){
