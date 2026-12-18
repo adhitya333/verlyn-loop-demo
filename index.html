@@ -138,6 +138,10 @@ body.edition .picture>svg{display:block;position:absolute;inset:0;width:100%;hei
 @media(max-width:500px){.edition .variants .imageRadio .picture{aspect-ratio:1.36}.imageRadio>span:last-child{padding:7px;font-size:13px;line-height:1.25;overflow-wrap:anywhere}.imageRadio input[type=radio]{width:14px;height:14px;margin-right:5px}.edition .catalogCard .labelChoice{font-size:13px;padding:8px;text-align:left}.edition .catalogCard .labelChoice svg{display:none}.edition .catalogCard.picked .labelChoice svg{display:block}}
 
 .wowPanel{border:1px solid var(--active)!important;background:linear-gradient(135deg,var(--wash),var(--panel) 60%)!important}.wowPanel h2:before{content:"✦ ";color:var(--accent)}.wowPanel .row .pill{white-space:nowrap}
+.passCard{background:linear-gradient(120deg,var(--deep,#1d2a24),var(--accent));color:#fff;border-radius:18px;padding:18px 20px;margin-bottom:14px;display:grid;gap:12px;box-shadow:0 8px 24px #0002}.passCard{margin-top:14px}.passCard .brand{color:#fff;font-weight:700;font-size:17px;gap:8px}.passCard .brand .logo{width:22px;height:22px}.wowTile{width:100%}.passCard .pill{background:#ffffff26;color:#fff}.passName small,.passStats small{display:block;color:#ffffffb3;font-size:12px}.passName b{font-size:20px}.passStats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.passStats strong{font-size:17px;white-space:nowrap}.passCard .glass{background:#ffffff26;color:#fff;border:0}
+.wowTiles{margin-bottom:14px}.wowTiles h2{font-size:17px;margin:0 0 8px}.wowTiles h2:before{content:"✦ ";color:var(--accent)}.wowTiles>div{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.wowTile{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:3px;padding:10px 12px;border-radius:12px;background:var(--panel);border:1px solid var(--line,#e5e0da);min-width:0}.wowTile svg{width:17px;height:17px;color:var(--accent)}.wowTile b{font-size:13px;line-height:1.25}.wowTile small{font-size:12px;color:var(--accent)}
+@media(max-width:760px){.wowTiles>div{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px}.wowTile{flex:0 0 150px;scroll-snap-align:start}.passStats strong{font-size:15px}}
+.passQr{display:grid;grid-template-columns:repeat(9,1fr);width:180px;aspect-ratio:1;margin:8px auto;gap:2px;padding:10px;background:#fff;border:1px solid #ddd;border-radius:10px}.passQr i{background:#f2f2f2;border-radius:2px}.passQr i.on{background:#111}
 </style><body><a href="#main" class="skip">Skip to workspace</a><div id="app"></div><dialog id="modal"></dialog><div id="toast" role="status"></div><script>function asset(b){return URL.createObjectURL(new Blob([Uint8Array.from(atob(b),c=>c.charCodeAt(0))],{type:'image/png'}))}const profiles=[
 ['fitness','Gym & fitness','Pace Athletic','Training and fitness club','Trial class',65,'Class finder','Choose your session','Reformer Pilates|Strength circuit|Indoor cycling|Mobility flow','Join a class','Class bookings','Class roster','Repeat members','Membership advisor','What classes do you have?','Choose from Reformer Pilates, strength circuits, indoor cycling and mobility flow. A trial covers one session.','Can you freeze my annual membership?','Reformer Pilates|Indoor cycling|Mobility flow|Strength circuit','Summit Gym|Tempo Club','gym|class|fitness|pilates|strength|training|cycling','one week','Smoothie|Guest pass|Extra class','Class','When can I join a class?','Club'],
 ['pet','Pet grooming','Paws & Co.','Pet grooming studio and mobile van','Full groom',150,'My pet','Who are we grooming?','Small dog|Medium dog|Large dog|Cat','Book a groom','Grooms today','Grooming schedule','Repeat pets','Lead groomer','What pets do you groom?','We groom small, medium and large dogs and cats, in the studio or in our mobile van. Choose your pet and add their name and breed.','Can you groom my senior dog with a skin condition?','Small dog · Full groom|Large dog · Bath & brush|Cat · Full groom|Medium dog · Nail trim','Happy Tails|Fur Studio','pet|dog|cat|groom|bath|puppy|fur|nail|paw','six weeks','Paw balm|Teeth brushing|Blueberry facial','Groom','When can I book a groom?','Studio'],
@@ -162,7 +166,7 @@ function bookingLabel(person,k){if(k)return D.service;if(!person&&s.choice!=null
 document.title='Verlyn Loop | '+D.name;
 let photoURL='studio.jpg';
 function showPhoto(url){photoURL=url;document.body.style.setProperty('--photo','url("'+url+'")');if(idx)document.body.style.setProperty('--cuts','url("'+url+'")')}
-if(idx===4)showPhoto('pet-hero.svg');else{let sheet=new Image();sheet.onload=()=>{let c=document.createElement('canvas'),n=(idx-1)%4,w=sheet.width/2,h=sheet.height/2;c.width=Math.floor(w)-4;c.height=Math.floor(h)-4;c.getContext('2d').drawImage(sheet,n%2*w+2,Math.floor(n/2)*h+2,c.width,c.height,0,0,c.width,c.height);c.toBlob(blob=>showPhoto(URL.createObjectURL(blob)))};sheet.src='collection'+Math.floor((idx-1)/4)+'.jpg'}
+if(idx===4)showPhoto('pet-hero.jpg');else{let sheet=new Image();sheet.onload=()=>{let c=document.createElement('canvas'),n=(idx-1)%4,w=sheet.width/2,h=sheet.height/2;c.width=Math.floor(w)-4;c.height=Math.floor(h)-4;c.getContext('2d').drawImage(sheet,n%2*w+2,Math.floor(n/2)*h+2,c.width,c.height,0,0,c.width,c.height);c.toBlob(blob=>showPhoto(URL.createObjectURL(blob)))};sheet.src='collection'+Math.floor((idx-1)/4)+'.jpg'}
 
 const ops=[
 ['Chair assignments','Assign barber',['Rami','Omar','Bilal'],'Barber'],
@@ -276,7 +280,7 @@ function demonstrate(n){
 function act(a){let [key,arg,id,r]=a.split(':'),i=+arg,b=s.bookings[i],j=s.jobs[i],agent=teams[team][1][i];switch(key){
 case 'mode':case 'tabBoard':case 'wipeFilters':return dashboardAct(key,i);case 'task':return task(i);case 'feature':return feature();case 'choose':return feature(i);case 'quiz':return quiz(0);case 'questions':return quiz(1);case 'look':return look(i);case 'savecut':return savecut(i);case 'answer':answers.push(i);return quiz(answers.length+1);case 'invite':return invite(i);case 'download':case 'ics':return download(i,key==='ics');case 'menu':$('side').classList.toggle('show');return;
 case 'close':modal.close();return;
-case 'wow':return wowOpen(arg);case 'wowok':return wowDo(arg);
+case 'wow':return wowOpen(arg);case 'passcard':return pop('Verlyn Pass','<div class="passQr">'+Array.from({length:81},(_,n)=>'<i'+((n*37+n*n*11)%5<2||[0,1,2,9,11,18,19,20,6,7,8,15,17,24,25,26,54,55,56,63,65,72,73,74].includes(n)?' class="on"':'')+'></i>').join('')+'</div><p class="spaced"><b>VP-2048-7731</b> · Adam Al Mansoori</p><p>Staff scan this to check you in and add your points. It works at every business on Verlyn Pass.</p>');case 'wowok':return wowDo(arg);
 case 'go':if((i===1||i===3)&&page===0)who=0;done('',i);scrollTo(0,0);return;
 case 'reset':return pop('Reset demo?','<p>Restore the starting bookings, settings and rewards on this device.</p>'+B('Reset everything','clear','primary'));
 case 'clear':boardOrder='Time';boardQuery='';boardFilter='All';boardMode='Board';s=initial();seedDesk();tour=-1;week=who=team=0;return done('Demo reset',0);
@@ -737,12 +741,14 @@ c:[
 ['BadgeCheck','Renew and get a deep clean','Your yearly contract ends next month.','Renew in one tap','Renew for AED 2,400 and the next deep clean is free. You can cancel any time before it starts.','Contract renewal requested']]}
 }[D.id];
 function wowPanel(side){const list=wowSets[side];return '<section class="panel wowPanel">'+bar('<h2>'+(side==='o'?'Loop noticed':'Just for you')+'</h2>',pill(side==='o'?'AI suggestions':'New'))+list.map((x,k)=>row(x[1],x[2],(s.wow||[]).includes(side+k)?pill('Done'):B(x[3],'wow:'+side+k,'secondary mini'),x[0])).join('')+'</section>'}
-function wowOpen(k){const x=wowSets[k[0]][+k.slice(1)];pop(x[1],'<p>'+x[4]+'</p>'+buttons(B(x[3],'wowok:'+k,'primary'),B('Not now','close')))}
+function wowTiles(){return '<section class="wowTiles"><h2>Just for you</h2><div>'+wowSets.c.map((x,k)=>B('<b>'+x[1]+'</b><small>'+((s.wow||[]).includes('c'+k)?'Done ✓':x[3])+'</small>','wow:c'+k,'wowTile',x[0])).join('')+'</div></section>'}
+function passCard(){const next=mine().filter(active)[0];return '<section class="passCard">'+bar('<div class="brand"><i class="logo"></i>Verlyn Pass</div>',pill('Gold member'))+'<div class="passName"><small>Member</small><b>Adam Al Mansoori</b></div><div class="passStats"><div><small>Points</small><strong>'+s.points+'</strong></div><div><small>Next '+esc(D.unit.toLowerCase())+'</small><strong>'+(next?next.day:'None yet')+'</strong></div><div><small>Works at</small><strong>'+shops.length+' places</strong></div></div><div class="flex wrap">'+B('Show at counter','passcard','lime mini','Fingerprint')+B('Rewards','go:14','glass mini','Gift')+'</div></section>'}
+function wowOpen(k){const x=wowSets[k[0]][+k.slice(1)];pop(x[1],(k[0]==='c'?'<p><b>'+x[2]+'</b></p>':'')+'<p>'+x[4]+'</p>'+buttons(B(x[3],'wowok:'+k,'primary'),B('Not now','close')))}
 function wowDo(k){const x=wowSets[k[0]][+k.slice(1)];s.wow=(s.wow||[]).concat(k);record(x[5])}
 function enrich(){
  document.body.dataset.screen=page;
  if(![0,11,16].includes(page))return;
- if(page===0||page===11){const m=document.querySelector('main'),g=m.querySelector(':scope>.grid');g?g.insertAdjacentHTML('beforebegin',wowPanel(page?'c':'o')):m.insertAdjacentHTML('beforeend',wowPanel(page?'c':'o'))}
+ if(page===0||page===11){const m=document.querySelector('main'),g=m.querySelector(':scope>.grid'),x=page?passCard()+wowTiles():wowPanel('o');g?g.insertAdjacentHTML('beforebegin',x):m.insertAdjacentHTML('beforeend',x)}
  if(page===0&&idx===3)document.querySelector('.dining')?.insertAdjacentHTML('beforebegin','<div class="dineLegend"><span>Reserved</span><span>Seated</span>'+go('Reservations',2)+'</div>');
  if(idx===5)document.querySelectorAll('.classLine').forEach((el,j)=>el.querySelector('div')?.insertAdjacentHTML('afterbegin','<span class="sport">'+ic(['Activity','Bike','Dumbbell','Move'][j%4])+'</span>'));
  if(page===0&&idx===0)document.querySelectorAll('.metric').forEach((el,j)=>el.classList.add('kpi'+j));
@@ -751,10 +757,11 @@ function enrich(){
 
 
 const pictureAtlas=[
- ['studio-care.jpg',0],null,null,['dining-club.jpg',0],['pets.svg',0],['dining-club.jpg',1],['auto-home.jpg',1]
+ ['studio-care.jpg',0],null,null,['dining-club.jpg',0],['pet-small.jpg',0],['dining-club.jpg',1],['auto-home.jpg',1]
 ][idx];
 function photo(j,cls=''){
  if(!Number.isInteger(j)||j<0||j>3)return '';
+ if(idx===4)return `<span class="picture ${cls}" aria-hidden="true" data-picture="${j}"><svg viewBox="2.2 2.2 95.6 95.6" preserveAspectRatio="xMidYMid slice" focusable="false"><image width="100" height="100" preserveAspectRatio="xMidYMid slice" href="pet-${['small','medium','large','cat'][j]}.jpg"/></svg></span>`;
  const [file,row]=pictureAtlas,cols=4,x=j,y=row;
  return `<span class="picture ${cls}" aria-hidden="true" data-picture="${j}"><svg viewBox="${x*100+2.2} ${y*100+2.2} 95.6 95.6" preserveAspectRatio="xMidYMid slice" focusable="false"><image width="${cols*100}" height="200" preserveAspectRatio="none" href="${file}"/></svg></span>`
 }
